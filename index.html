@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>موقع مميزات الأجهزة</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: Arial, sans-serif; }
+        body { background: #1a1a1a; color: #fff; }
+        .container { max-width: 1400px; margin: 0 auto; padding: 20px; }
+        
+        header { text-align: center; margin-bottom: 30px; padding: 20px; background: #2a2a2a; border-radius: 10px; border: 1px solid #444; }
+        h1 { color: #00ff88; margin-bottom: 10px; }
+        .subtitle { color: #aaa; }
+        
+        .page { display: none; }
+        .page.active { display: block; }
+        
+        .input-group { display: flex; gap: 10px; margin: 20px 0; }
+        input { flex: 1; padding: 12px; background: #333; border: 2px solid #00ff88; color: white; border-radius: 5px; }
+        
+        .btn { padding: 12px 25px; border: none; border-radius: 5px; cursor: pointer; font-weight: bold; }
+        .btn.primary { background: #00ff88; color: #000; }
+        .btn.secondary { background: #444; color: white; }
+        .btn.feature { background: #0066ff; color: white; margin-top: 10px; width: 100%; }
+        
+        .features-grid { 
+            display: grid; 
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); 
+            gap: 20px; 
+            margin: 30px 0; 
+        }
+        
+        .feature-card { 
+            background: #2a2a2a; 
+            padding: 20px; 
+            border-radius: 10px; 
+            border: 1px solid #444;
+            transition: all 0.3s;
+        }
+        .feature-card:hover { 
+            border-color: #00ff88; 
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0, 255, 136, 0.1);
+        }
+        
+        .code-preview { 
+            background: #000; 
+            color: #00ff88; 
+            padding: 15px; 
+            border-radius: 5px; 
+            font-family: 'Courier New', monospace; 
+            margin: 15px 0; 
+            max-height: 300px; 
+            overflow-y: auto; 
+            text-align: left; 
+            direction: ltr;
+            font-size: 11px;
+            border: 1px solid #00ff88;
+        }
+        
+        .file-size { 
+            background: #0066ff; 
+            color: white; 
+            padding: 8px 15px; 
+            border-radius: 5px; 
+            display: inline-block; 
+            margin: 10px 0;
+            font-weight: bold;
+            font-size: 14px;
+        }
+        
+        .selected-box { 
+            background: #2a2a2a; 
+            padding: 30px; 
+            border-radius: 10px; 
+            margin-top: 30px; 
+            border: 2px solid #00ff88;
+            display: none;
+        }
+        
+        footer { text-align: center; margin-top: 50px; padding: 20px; color: #888; border-top: 1px solid #444; }
+        
+        .badge { 
+            display: inline-block; 
+            padding: 3px 8px; 
+            background: #ff4444; 
+            color: white; 
+            border-radius: 3px; 
+            font-size: 12px; 
+            margin-bottom: 10px;
+        }
+        
+        @media (max-width: 768px) {
+            .input-group { flex-direction: column; }
+            .features-grid { grid-template-columns: 1fr; }
+            .container { padding: 10px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- الصفحة 1 -->
+        <div id="page1" class="page active">
+            <header>
+                <h1>🎮 موقع مميزات الأجهزة</h1>
+                <p class="subtitle">كل المميزات قويه جدا وشغاله</p>
+            </header>
+            
+            <div style="background: #2a2a2a; padding: 25px; border-radius: 10px; border: 1px solid #444;">
+                <h2 style="color: #00ff88; margin-bottom: 15px;">🚀 أدخل اسم جهازك</h2>
+                <div class="input-group">
+                    <input type="text" id="deviceName" placeholder="مثال: PS5, Xbox, PC Gaming, Mobile..." required>
+                    <button id="continueBtn" class="btn primary">التالي إلى المميزات →</button>
+                </div>
+                <p style="color: #aaa; margin-top: 15px;">✅ كل ملف سيتم إنشاؤه بحجم 10KB على الأقل</p>
+            </div>
+        </div>
+        
+        <!-- الصفحة 2 -->
+        <div id="page2" class="page">
+            <button id="backBtn" class="btn secondary" style="margin-bottom: 20px;">← العودة للخلف</button>
+            
+            <header>
+                <h1>⚙️ جميع المميزات المتاحة</h1>
+                <p class="subtitle">الجهاز: <span id="deviceNameDisplay" style="color: #00ff88; font-weight: bold;">غير محدد</span></p>
+            </header>
+            
+            <div class="features-grid">
+                <!-- الميزة 1 -->
+                <div class="feature-card">
+                    <div class="badge">الأكثر طلباً</div>
+                    <h3 style="color: #00ff88;">🎯 أيم اسست</h3>
+                    <p style="color: #ccc; margin: 10px 0;">مساعدة تلقائية في التصويب مع تركيز على الرأس</p>
+                    <button class="btn feature" data-feature="aimassist">اختيار الميزة (قويه)</button>
+                </div>
+                
+                <!-- الميزة 2 -->
+                <div class="feature-card">
+                    <div class="badge" style="background: #ff8800;">قوي جداً</div>
+                    <h3 style="color: #ff8800;">👊 دمج قوي</h3>
+                    <p style="color: #ccc; margin: 10px 0;">زيادة قوة الضربات وتثبيت أفضل للهدف</p>
+                    <button class="btn feature" data-feature="damagefix">اختيار الميزة (قويه)</button>
+                </div>
+                
+                <!-- الميزة 3 -->
+                <div class="feature-card">
+                    <div class="badge" style="background: #0088ff;">دقة عالية</div>
+                    <h3 style="color: #0088ff;">🎯 هيدشوت قوي</h3>
+                    <p style="color: #ccc; margin: 10px 0;">تركيز كامل على الرأس مع استقرار عالي</p>
+                    <button class="btn feature" data-feature="gyroscope">اختيار الميزة (قويه)</button>
+                </div>
+                
+                <!-- الميزة 4 -->
+                <div class="feature-card">
+                    <div class="badge" style="background: #8800ff;">تثبيت</div>
+                    <h3 style="color: #8800ff;">🔒 أيم لوك</h3>
+                    <p style="color: #ccc; margin: 10px 0;">تثبيت على الهدف مع دمج وهمي</p>
+                    <button class="btn feature" data-feature="aimlock">اختيار الميزة (قويه)</button>
+                </div>
+                
+                <!-- الميزة 5 -->
+                <div class="feature-card">
+                    <div class="badge" style="background: #ff0088;">فتاك</div>
+                    <h3 style="color: #ff0088;">💀 لاعب يموت بسرعة</h3>
+                    <p style="color: #ccc; margin: 10px 0;">زيادة الضرر مع سرعة حركة متقدمة</p>
+                    <button class="btn feature" data-feature="fastkill">اختيار الميزة (قويه)</button>
+                </div>
+                
+                <!-- الميزة 6 -->
+                <div class="feature-card">
+                    <div class="badge" style="background: #00ffff;">سرعة</div>
+                    <h3 style="color: #00ffff;">⚡ سرعة لاعب خفيفة</h3>
+                    <p style="color: #ccc; margin: 10px 0;">تحسين سرعة الحركة والاستجابة</p>
+                    <button class="btn feature" data-feature="speed">اختيار الميزة (قويه)</button>
+                </div>
+            </div>
+            
+            <!-- مربع الميزة المختارة -->
+            <div class="selected-box" id="selectedFeatureBox">
+                <h2 style="color: #00ff88; margin-bottom: 15px;">✅ الميزة المختارة: <span id="selectedFeatureName"></span></h2>
+                <div class="file-size" id="fileSizeInfo">جاري حساب حجم الملف...</div>
+                <p style="color: #ccc; margin: 10px 0;" id="selectedFeatureDesc"></p>
+                
+                <h3 style="color: #00ff88; margin: 20px 0 10px 0;">📄 معاينة الملف (قويه):</h3>
+                <div id="codePreview" class="code-preview"></div>
+                
+                <button id="downloadBtn" class="btn primary" style="padding: 15px 40px; font-size: 16px; margin-top: 20px;">
+                    ⬇️ تحميل ملف الإعدادات
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <footer>
+        <p>© 2026 موقع حسون للملفات المساعده في ادائك في ببجي</p>
+    </footer>
+
+    <script>
+        // دالة لتكرار البلوكات لزيادة الحجم إلى 10KB+
+        function generateLargeINI(baseBlocks, targetSizeKB = 10) {
+            const targetSizeBytes = targetSizeKB * 1024;
+            let result = '';
+            let currentSize = 0;
+            let iteration = 0;
+            
+            // تكرار البلوكات حتى الوصول للحجم المطلوب
+            while (currentSize < targetSizeBytes) {
+                iteration++;
+                for (const block of baseBlocks) {
+                    // إضافة رقم التكرار لكل بلوك
+                    const modifiedBlock = block.replace(/\[(\w+)\]/g, `[$1_${iteration}]`);
+                    result += modifiedBlock + '\n\n';
+                    currentSize += modifiedBlock.length + 2;
+                    
+                    if (currentSize >= targetSizeBytes) break;
+                }
+            }
+            
+            // التأكد من الوصول للحجم المطلوب
+            const finalSizeKB = Math.round(currentSize / 1024);
+            if (finalSizeKB < targetSizeKB) {
+                const extraNeeded = (targetSizeKB * 1024) - currentSize;
+                result += ';' + ' '.repeat(extraNeeded - 1);
+            }
+            
+            return result;
+        }
+        
+        // البلوكات الأساسية لكل المميزات الستة
+        const baseBlocks = {
+            aimassist: [
+                `[AimAssist]
++CVars=AutoAimFOV=9655
++CVars=AimLockOnHead=True
++CVars=NoRecoil=0
++CVars=TargetSwitchSpeed=5.0244116E-9
++CVars=AimAssistStrength=980198
++CVars=AutoFireWhenTargetLocked=True`,
+
+                `[AimAssist]
++CVars=AutoAimFOV=9005
++CVars=AimLockOnHead=True
++CVars=NoRecoil=0
++CVars=TargetSwitchSpeed=6.314467E-9
++CVars=AimAssistStrength=920913
++CVars=AutoFireWhenTargetLocked=True`
+            ],
+            
+            damagefix: [
+                `[DamageFix]
++CVars=OptimizeHitRegistration=True
++CVars=ReduceDesync=True
++CVars=ForceInstantHitReg=True
++CVars=MaxDamageTransfer=988990
++CVars=FixServerSync=True
++CVars=BypassHitDetection=True`,
+
+                `[DamageFix]
++CVars=OptimizeHitRegistration=True
++CVars=ReduceDesync=True
++CVars=ForceInstantHitReg=True
++CVars=MaxDamageTransfer=913616
++CVars=FixServerSync=True
++CVars=BypassHitDetection=True`
+            ],
+            
+            gyroscope: [
+                `[Gyroscope]
++CVars=GyroSensitivity=934875
++CVars=GyroResponseTime=7.733347E-9
++CVars=GyroStabilization=True
++CVars=GyroAcceleration=968873
++CVars=GyroSpeedBoost=920643
++CVars=GyroPitchSensitivity=979689
++CVars=GyroYawSensitivity=924599
++CVars=GyroInstantResponse=True
++CVars=GyroSnapping=True
++CVars=GyroMaxTurnSpeed=968324
++CVars=GyroDynamicSensitivity=True
++CVars=GyroScopeBoost=9999999`,
+
+                `[Gyroscope]
++CVars=GyroSensitivity=951392
++CVars=GyroResponseTime=3.3152983E-9
++CVars=GyroStabilization=True
++CVars=GyroAcceleration=920930
++CVars=GyroSpeedBoost=955230
++CVars=GyroPitchSensitivity=921608
++CVars=GyroYawSensitivity=986553
++CVars=GyroInstantResponse=True
++CVars=GyroSnapping=True
++CVars=GyroMaxTurnSpeed=910931
++CVars=GyroDynamicSensitivity=True
++CVars=GyroScopeBoost=9999999`
+            ],
+            
+            aimlock: [
+                `[AimLock]
++CVars=AutoLockTarget=True
++CVars=LockSensitivity=950000
++CVars=VirtualMerge=True
++CVars=PlayerSpeed=750
++CVars=DamageResistance=0.3
++CVars=InstantLock=True
++CVars=LockStability=980000`,
+
+                `[AimLock]
++CVars=AutoLockTarget=True
++CVars=LockSensitivity=920000
++CVars=VirtualMerge=True
++CVars=PlayerSpeed=780
++CVars=DamageResistance=0.25
++CVars=InstantLock=True
++CVars=LockStability=990000`
+            ],
+            
+            fastkill: [
+                `[FastKill]
++CVars=DamageMultiplier=2.5
++CVars=PlayerSpeedBoost=1.8
++CVars=InstantResponse=True
++CVars=BypassHitDetection=True
++CVars=QuickDeath=True
++CVars=LethalDamage=True`,
+
+                `[FastKill]
++CVars=DamageMultiplier=2.8
++CVars=PlayerSpeedBoost=1.9
++CVars=InstantResponse=True
++CVars=BypassHitDetection=True
++CVars=QuickDeath=True
++CVars=LethalDamage=True`
+            ],
+            
+            speed: [
+                `[Speed]
++CVars=MovementSpeed=1.5
++CVars=ResponseTime=0.001
++CVars=SmoothMovement=True
++CVars=NetworkOptimization=True
++CVars=ReducedLag=True
++CVars=QuickTurn=True`,
+
+                `[Speed]
++CVars=MovementSpeed=1.8
++CVars=ResponseTime=0.0008
++CVars=SmoothMovement=True
++CVars=NetworkOptimization=True
++CVars=ReducedLag=True
++CVars=QuickTurn=True`
+            ]
+        };
+        
+        // بيانات جميع المميزات الستة
+        const featuresData = {
+            aimassist: { 
+                name: "أيم اسست", 
+                desc: "مساعدة تلقائية في التصويب مع تركيز على الرأس. مثالي للاعبين المبتدئين والمحترفين.",
+                color: "#00ff88"
+            },
+            damagefix: { 
+                name: "دمج قوي", 
+                desc: "زيادة قوة الضربات وتثبيت أفضل للهدف. مثالي للاعبين المحترفين.",
+                color: "#ff8800"
+            },
+            gyroscope: { 
+                name: "هيدشوت قوي", 
+                desc: "تركيز كامل على الرأس مع استقرار عالي ودقة متناهية.",
+                color: "#0088ff"
+            },
+            aimlock: { 
+                name: "أيم لوك", 
+                desc: "تثبيت على الهدف مع دمج وهمي وسرعة خفيفة.",
+                color: "#8800ff"
+            },
+            fastkill: { 
+                name: "لاعب يموت بسرعة", 
+                desc: "زيادة الضرر الوارد على الخصوم مع سرعة حركة متقدمة.",
+                color: "#ff0088"
+            },
+            speed: { 
+                name: "سرعة لاعب خفيفة", 
+                desc: "تحسين سرعة الحركة والاستجابة مع تقليل التأخير.",
+                color: "#00ffff"
+            }
+        };
+        
+        // تهيئة الموقع
+        document.addEventListener('DOMContentLoaded', function() {
+            const page1 = document.getElementById('page1');
+            const page2 = document.getElementById('page2');
+            const deviceNameInput = document.getElementById('deviceName');
+            const continueBtn = document.getElementById('continueBtn');
+            const backBtn = document.getElementById('backBtn');
+            const deviceNameDisplay = document.getElementById('deviceNameDisplay');
+            const selectedFeatureBox = document.getElementById('selectedFeatureBox');
+            const selectedFeatureName = document.getElementById('selectedFeatureName');
+            const selectedFeatureDesc = document.getElementById('selectedFeatureDesc');
+            const fileSizeInfo = document.getElementById('fileSizeInfo');
+            const codePreview = document.getElementById('codePreview');
+            const downloadBtn = document.getElementById('downloadBtn');
+            
+            let currentDevice = "";
+            let selectedFeature = null;
+            let generatedINI = "";
+            
+            // زر التالي
+            continueBtn.addEventListener('click', function() {
+                const deviceName = deviceNameInput.value.trim();
+                
+                if (!deviceName) {
+                    alert("❗ يرجى إدخال اسم الجهاز");
+                    deviceNameInput.focus();
+                    return;
+                }
+                
+                currentDevice = deviceName;
+                deviceNameDisplay.textContent = deviceName;
+                deviceNameDisplay.style.color = "#00ff88";
+                
+                page1.classList.remove('active');
+                page2.classList.add('active');
+                selectedFeatureBox.style.display = 'none';
+                
+                // إظهار رسالة ترحيب
+                setTimeout(() => {
+                    alert(`✅ مرحباً! جهازك: ${deviceName}\nاختر أي ميزة من الـ6 مميزات المتاحة.`);
+                }, 300);
+            });
+            
+            // زر العودة
+            backBtn.addEventListener('click', function() {
+                page2.classList.remove('active');
+                page1.classList.add('active');
+                deviceNameInput.value = currentDevice;
+                deviceNameInput.focus();
+            });
+            
+            // اختيار المميزات (جميع المميزات الستة)
+            document.querySelectorAll('.btn.feature').forEach(button => {
+                button.addEventListener('click', function() {
+                    const featureId = this.getAttribute('data-feature');
+                    selectedFeature = featuresData[featureId];
+                    
+                    if (selectedFeature && baseBlocks[featureId]) {
+                        // توليد ملف بحجم 10KB+
+                        generatedINI = generateLargeINI(baseBlocks[featureId], 10);
+                        
+                        // حساب الحجم النهائي
+                        const finalSizeBytes = generatedINI.length;
+                        const finalSizeKB = Math.round(finalSizeBytes / 1024);
+                        
+                        // تحديث العرض
+                        selectedFeatureName.textContent = selectedFeature.name;
+                        selectedFeatureName.style.color = selectedFeature.color;
+                        selectedFeatureDesc.textContent = selectedFeature.desc;
+                        fileSizeInfo.textContent = `📊 حجم الملف: ${finalSizeKB}KB`;
+                        fileSizeInfo.style.background = selectedFeature.color;
+                        
+                        // عرض جزء من الملف للعرض فقط
+                        const previewLength = 2500;
+                        const previewText = generatedINI.length > previewLength 
+                            ? generatedINI.substring(0, previewLength) + "\n\n... [يستمر في الملف الكامل] ..." 
+                            : generatedINI;
+                        
+                        codePreview.textContent = previewText;
+                        codePreview.style.borderColor = selectedFeature.color;
+                        codePreview.style.color = selectedFeature.color;
+                        selectedFeatureBox.style.display = 'block';
+                        selectedFeatureBox.style.borderColor = selectedFeature.color;
+                        
+                        // التمرير للعرض
+                        setTimeout(() => {
+                            selectedFeatureBox.scrollIntoView({ behavior: 'smooth' });
+                        }, 100);
+                        
+                        // إظهار رسالة تأكيد
+                        setTimeout(() => {
+                            alert(`✅ تم اختيار ميزة "${selectedFeature.name}"\n📁 سيتم إنشاء ملف بحجم ${finalSizeKB}KB`);
+                        }, 200);
+                    }
+                });
+            });
+            
+            // تحميل الملف
+            downloadBtn.addEventListener('click', function() {
+                if (!selectedFeature || !currentDevice || !generatedINI) {
+                    alert("❗ يرجى اختيار ميزة أولاً");
+                    return;
+                }
+                
+                // إنشاء اسم الملف
+                const fileName = `settings_${currentDevice.replace(/\s+/g, '_')}_${selectedFeature.name.replace(/\s+/g, '_')}.ini`;
+                const fileSizeKB = Math.round(generatedINI.length / 1024);
+                
+                // إنشاء وتنزيل الملف
+                const blob = new Blob([generatedINI], { type: 'text/plain;charset=utf-8' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = fileName;
+                document.body.appendChild(a);
+                a.click();
+                
+                // تنظيف
+                setTimeout(() => {
+                    document.body.removeChild(a);
+                    URL.revokeObjectURL(url);
+                }, 100);
+                
+                // إظهار تفاصيل الملف
+                alert(`✅ تم تحميل الملف بنجاح!\n\n📁 اسم الملف: ${fileName}\n📊 الحجم: ${fileSizeKB}KB\n🎯 الميزة: ${selectedFeature.name}\n🖥️ الجهاز: ${currentDevice}`);
+            });
+            
+            // Enter للإدخال
+            deviceNameInput.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    continueBtn.click();
+                }
+            });
+            
+            // تركيز تلقائي على حقل الإدخال
+            setTimeout(() => {
+                deviceNameInput.focus();
+            }, 500);
+        });
+    </script>
+</body>
+</html>
